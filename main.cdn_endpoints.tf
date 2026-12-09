@@ -1,7 +1,7 @@
 resource "azurerm_cdn_endpoint" "endpoints" {
   for_each = var.cdn_endpoints
 
-  location                      = var.location
+  location                      = coalesce(var.cdn_endpoint_location, var.location)
   name                          = each.value.name
   profile_name                  = azapi_resource.front_door_profile.name
   resource_group_name           = var.resource_group_name

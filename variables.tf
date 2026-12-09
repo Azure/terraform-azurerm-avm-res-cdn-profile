@@ -1,6 +1,6 @@
 variable "location" {
   type        = string
-  description = "The Azure location where the resources will be deployed."
+  description = "The Azure location used for telemetry and as the default location for legacy CDN endpoints."
   nullable    = false
 }
 
@@ -112,6 +112,12 @@ variable "cdn_endpoint_custom_domains" {
     condition     = alltrue([for _, v in var.cdn_endpoint_custom_domains : v.user_managed_https != null ? contains(["TLS10", "TLS12", "None"], v.user_managed_https.tls_version) : true])
     error_message = "TLS version must be one of: 'TLS10', 'TLS12', 'None'."
   }
+}
+
+variable "cdn_endpoint_location" {
+  type        = string
+  default     = null
+  description = "The Azure location to use for legacy CDN endpoints. When omitted, this defaults to `location` for backward compatibility."
 }
 
 variable "cdn_endpoints" {

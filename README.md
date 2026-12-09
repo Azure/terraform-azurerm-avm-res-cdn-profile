@@ -58,7 +58,7 @@ The following input variables are required:
 
 ### <a name="input_location"></a> [location](#input\_location)
 
-Description: The Azure location where the resources will be deployed.
+Description: The Azure location used for telemetry and as the default location for legacy CDN endpoints.
 
 Type: `string`
 
@@ -161,6 +161,14 @@ map(object({
 ```
 
 Default: `{}`
+
+### <a name="input_cdn_endpoint_location"></a> [cdn\_endpoint\_location](#input\_cdn\_endpoint\_location)
+
+Description: The Azure location to use for legacy CDN endpoints. When omitted, this defaults to `location` for backward compatibility.
+
+Type: `string`
+
+Default: `null`
 
 ### <a name="input_cdn_endpoints"></a> [cdn\_endpoints](#input\_cdn\_endpoints)
 
