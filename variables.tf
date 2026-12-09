@@ -1,9 +1,3 @@
-variable "location" {
-  type        = string
-  description = "The Azure location where the resources will be deployed."
-  nullable    = false
-}
-
 variable "name" {
   type        = string
   description = "The name of the CDN profile."
@@ -112,6 +106,13 @@ variable "cdn_endpoint_custom_domains" {
     condition     = alltrue([for _, v in var.cdn_endpoint_custom_domains : v.user_managed_https != null ? contains(["TLS10", "TLS12", "None"], v.user_managed_https.tls_version) : true])
     error_message = "TLS version must be one of: 'TLS10', 'TLS12', 'None'."
   }
+}
+
+variable "cdn_endpoint_location" {
+  type        = string
+  default     = "Global"
+  description = "The Azure location to use for legacy CDN endpoints. This defaults to `Global` independently of the regional `location` used for telemetry."
+  nullable    = false
 }
 
 variable "cdn_endpoints" {
@@ -2086,6 +2087,17 @@ variable "front_door_security_policies" {
     condition = alltrue([for name, policy in var.front_door_security_policies :
     (length(policy.firewall.association.domain_keys) > 0 || length(policy.firewall.association.endpoint_keys) > 0) && (policy.firewall.association.domain_keys != null || policy.firewall.association.endpoint_keys != null)])
     error_message = "Provide either domain names or endpoint names or both, and ensure they are not empty."
+  }
+}
+
+variable "location" {
+  type        = string
+  default     = null
+  description = "The Azure region used for the module's telemetry deployment."
+
+  validation {
+    condition     = !var.enable_telemetry || var.location != null
+    error_message = "The location must not be null when telemetry is enabled."
   }
 }
 

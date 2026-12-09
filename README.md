@@ -56,12 +56,6 @@ The following resources are used by this module:
 
 The following input variables are required:
 
-### <a name="input_location"></a> [location](#input\_location)
-
-Description: The Azure location where the resources will be deployed.
-
-Type: `string`
-
 ### <a name="input_name"></a> [name](#input\_name)
 
 Description: The name of the CDN profile.
@@ -161,6 +155,14 @@ map(object({
 ```
 
 Default: `{}`
+
+### <a name="input_cdn_endpoint_location"></a> [cdn\_endpoint\_location](#input\_cdn\_endpoint\_location)
+
+Description: The Azure location to use for legacy CDN endpoints. This defaults to `Global` independently of the regional `location` used for telemetry.
+
+Type: `string`
+
+Default: `"Global"`
 
 ### <a name="input_cdn_endpoints"></a> [cdn\_endpoints](#input\_cdn\_endpoints)
 
@@ -1669,6 +1671,14 @@ map(object({
 ```
 
 Default: `{}`
+
+### <a name="input_location"></a> [location](#input\_location)
+
+Description: The Azure region used for the module's telemetry deployment.
+
+Type: `string`
+
+Default: `null`
 
 ### <a name="input_lock"></a> [lock](#input\_lock)
 
