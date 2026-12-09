@@ -42,6 +42,7 @@ resource "azurerm_dns_zone" "dnszone" {
 module "azurerm_cdn_frontdoor_profile" {
   source = "../../"
 
+  location            = azurerm_resource_group.this.location
   name                = module.naming.names.profile_cdn.name_unique
   resource_group_name = azurerm_resource_group.this.name
   enable_telemetry    = var.enable_telemetry
@@ -250,8 +251,7 @@ module "azurerm_cdn_frontdoor_profile" {
       }
     }
   }
-  location = azurerm_resource_group.this.location
-  sku      = "Standard_AzureFrontDoor"
+  sku = "Standard_AzureFrontDoor"
 }
 ```
 

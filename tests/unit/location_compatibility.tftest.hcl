@@ -35,7 +35,7 @@ variables {
   }
 }
 
-run "regional_telemetry_keeps_default_endpoint_location" {
+run "omitted_endpoint_location_preserves_existing_behavior" {
   command = apply
 
   assert {
@@ -44,16 +44,16 @@ run "regional_telemetry_keeps_default_endpoint_location" {
   }
 
   assert {
-    condition     = azurerm_cdn_endpoint.endpoints["test"].location == "Global"
-    error_message = "The legacy CDN endpoint location must remain Global when no override is supplied."
+    condition     = azurerm_cdn_endpoint.endpoints["test"].location == "eastus"
+    error_message = "Omitting the endpoint location override must preserve the previous var.location behavior."
   }
 }
 
-run "endpoint_location_can_be_set_independently" {
+run "endpoint_location_can_be_set_to_global_independently" {
   command = apply
 
   variables {
-    cdn_endpoint_location = "westus"
+    cdn_endpoint_location = "Global"
   }
 
   assert {
@@ -62,7 +62,7 @@ run "endpoint_location_can_be_set_independently" {
   }
 
   assert {
-    condition     = azurerm_cdn_endpoint.endpoints["test"].location == "westus"
-    error_message = "The legacy CDN endpoint location must honor its dedicated input."
+    condition     = azurerm_cdn_endpoint.endpoints["test"].location == "Global"
+    error_message = "The legacy CDN endpoint location must honor an explicit Global override."
   }
 }

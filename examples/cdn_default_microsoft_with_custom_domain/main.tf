@@ -45,6 +45,7 @@ resource "azurerm_storage_account" "storage" {
 module "azurerm_cdn_profile" {
   source = "../../"
 
+  location            = azurerm_resource_group.this.location
   name                = module.naming.names.profile_cdn.name_unique
   resource_group_name = azurerm_resource_group.this.name
   cdn_endpoints = {
@@ -136,7 +137,6 @@ module "azurerm_cdn_profile" {
 
   }
   enable_telemetry = var.enable_telemetry
-  location         = azurerm_resource_group.this.location
   managed_identities = {
     system_assigned = true
   }
