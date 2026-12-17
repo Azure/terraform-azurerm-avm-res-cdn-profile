@@ -1866,6 +1866,22 @@ map(object({
 
 Default: `{}`
 
+### <a name="input_resource_types"></a> [resource\_types](#input\_resource\_types)
+
+Description:   AzAPI resource types and API versions used by the module.
+
+  - `cdn_profiles` - The resource type and API version for the CDN or Front Door profile. Override this if your Azure cloud requires a different supported version.
+
+Type:
+
+```hcl
+object({
+    cdn_profiles = optional(string, "Microsoft.Cdn/profiles@2024-02-01")
+  })
+```
+
+Default: `{}`
+
 ### <a name="input_response_timeout_seconds"></a> [response\_timeout\_seconds](#input\_response\_timeout\_seconds)
 
 Description: Specifies the maximum response timeout in seconds. Possible values are between 16 and 240 seconds (inclusive). Defaults to 120 seconds.

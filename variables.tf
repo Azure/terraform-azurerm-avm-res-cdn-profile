@@ -2319,6 +2319,19 @@ variable "metric_alerts" {
   }
 }
 
+variable "resource_types" {
+  type = object({
+    cdn_profiles = optional(string, "Microsoft.Cdn/profiles@2024-02-01")
+  })
+  default     = {}
+  description = <<DESCRIPTION
+  AzAPI resource types and API versions used by the module.
+
+  - `cdn_profiles` - The resource type and API version for the CDN or Front Door profile. Override this if your Azure cloud requires a different supported version.
+  DESCRIPTION
+  nullable    = false
+}
+
 variable "response_timeout_seconds" {
   type        = number
   default     = 120
