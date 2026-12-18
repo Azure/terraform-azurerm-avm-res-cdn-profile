@@ -5,7 +5,7 @@ resource "azapi_resource" "front_door_profile" {
   location  = "Global"
   name      = var.name
   parent_id = local.resource_group_id
-  type      = "Microsoft.Cdn/profiles@2023-07-01-preview"
+  type      = var.resource_types.cdn_profiles
   body = {
     properties = {
       originResponseTimeoutSeconds = var.response_timeout_seconds
